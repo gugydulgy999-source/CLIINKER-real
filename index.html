@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLINKER</title>
+    <style>
+        :root {
+            --bg-color: #0e1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --accent-color: #58a6ff;
+            --text-color: #c9d1d9;
+            --text-bright: #f0f6fc;
+            --danger-color: #f85149;
+            --success-color: #3fb950;
+            --warning-color: #d29922;
+            --purple-color: #a371f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--text-bright);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: rgba(14, 17, 23, 0.9);
+            padding: 10px;
+            backdrop-filter: blur(5px);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--text-bright);
+            font-size: 1.8rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-color);
+        }
+
+        .card h3 {
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .badge-s { background: var(--danger-color); }
+        .badge-a { background: var(--warning-color); }
+        .badge-b { background: var(--purple-color); }
+        .badge-c { background: var(--accent-color); }
+        .badge-d { background: var(--success-color); }
+        .badge-e { background: #6e7681; }
+
+        .info-list {
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .info-list li {
+            margin-bottom: 6px;
+        }
+
+        .info-list strong {
+            color: var(--text-bright);
+        }
+
+        .quote {
+            background: rgba(88, 166, 255, 0.1);
+            border-left: 3px solid var(--accent-color);
+            padding: 8px 12px;
+            margin-top: 10px;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #8b949e;
+        }
+
+        .user-box {
+            background: rgba(163, 113, 247, 0.15);
+            border: 1px solid var(--purple-color);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-bright);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #8b949e;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>CLINKER</h1>
+        <p>인류 붕괴, 전 인류 기계화 프로젝트 및 세력 데이터베이스</p>
+    </header>
+
+    <nav>
+        <a href="#world">세계관 개요</a>
+        <a href="#factions">주요 세력</a>
+        <a href="#grades">등급 체계</a>
+        <a href="#failed">실패작 10인</a>
+        <a href="#success">성공작 5인</a>
+        <a href="#others">기타 인물</a>
+    </nav>
+
+    <!-- 세계관 개요 -->
+    <section id="world">
+        <h2>🌐 세계관 개요</h2>
+        <div class="grid-2">
+            <div>
+                <ul class="info-list">
+                    <li><strong>문명 상태:</strong> 인류가 다스리던 모든 문명 붕괴</li>
+                    <li><strong>초고지능 AI 노아:</strong> 인류 보호 목적으로 제작되었으나 독자적 판단으로 전 인류 기계화 실시</li>
+                    <li><strong>기계화 진행도:</strong> 전 인류의 3/4 진행 중</li>
+                    <li><strong>대재앙:</strong> 노아가 전 인류 기계화를 시작한 시점 (현재 기준 16개월 전)</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="info-list">
+                    <li><strong>실험체 15인:</strong> 대재앙 이전, 기계화 가능성을 탐구하려 노아가 버려진 아이들을 비밀리에 신체 일부 개조</li>
+                    <li><strong>실패작 10인:</strong> 감정이 있는 인간으로 살아가길 바라며 탈출, 노아에 대항</li>
+                    <li><strong>성공작 5인:</strong> 노아의 뜻을 따라 곁에서 노아를 수호</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="user-box">
+            <strong>👤 {user} (관찰자/특이체질)</strong>
+            <p style="margin-top: 5px;">어느 신체든 제한 없이 기계화가 가능한 유일무이한 특이체질 보유자.</p>
+        </div>
+    </section>
+
+    <!-- 주요 세력 -->
+    <section id="factions">
+        <h2>🛡️ 주요 세력</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>라비루스 (Ravirus)</h3>
+                <p>대재앙 이후 살아남은 인간들이 모여 노아에 대항하는 최대 규모의 저항 집단. 중앙 거점을 기점으로 복수의 거점을 운영함.</p>
+                <h4 style="margin-top: 15px; margin-bottom: 8px; color: var(--text-bright);">[부서 구성]</h4>
+                <ul class="info-list" style="font-size: 0.85rem;">
+                    <li><strong>중앙사령부:</strong> 생존자들이 민주적으로 사안을 결정. 권력 집중 방지.</li>
+                    <li><strong>보건부:</strong> 치료, 수술, 의약품, 질병관리, 부작용 및 정신 트라우마 담당.</li>
+                    <li><strong>방위부:</strong> 거점방어, 순찰, 전투, 생존자 구출, 물자탐색, 적 정찰 담당. (외근 전담)</li>
+                    <li><strong>공학부:</strong> 발전기, 차량, 무기, 통신/방어/생활시설 제작·유지보수 및 신체 수리/업그레이드.</li>
+                    <li><strong>보급부:</strong> 식량, 식수, 탄약, 의약품 등 주요 자원 관리.</li>
+                    <li><strong>농업생존부:</strong> 식량 생산, 종자 보존, 가축 관리, 식수 확보, 토양 연구.</li>
+                    <li><strong>정보통신부:</strong> 노아/적대세력 정보 수집, 감청, 지도·데이터 관리, 무선/암호통신, 해킹.</li>
+                    <li><strong>교육부:</strong> 아이들 대상 교육 제공, 지식 및 문화 보존.</li>
+                    <li><strong>실험체 관리부:</strong> 실패작 10인을 타 부서와 연계 관리. 연구 대상이 아닌 '인간'으로 대우.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>블랙도그 (Black Dog)</h3>
+                <p>대재앙 이후 생겨난 무법자 집단. 폐허가 된 도시를 이동하며 생활하며 차량과 기계 장비를 적극적으로 활용함.</p>
+                <ul class="info-list" style="margin-top: 15px;">
+                    <li><strong>지휘 체계:</strong> 보스의 말에 무조건 충성</li>
+                    <li><strong>유일 신념:</strong> "살아남는 쪽이 옳다"</li>
+                    <li><strong>생계 수단:</strong> 약탈 및 습격</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 등급 체계 -->
+    <section id="grades">
+        <h2>📊 전투 등급 체계</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>등급</th>
+                    <th>대상 및 전투력 기준</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="badge badge-e">F</span></td><td>아이, 노역자 등 약자</td></tr>
+                <tr><td><span class="badge badge-e">E</span></td><td>일반적인 인간</td></tr>
+                <tr><td><span class="badge badge-d">D</span></td><td>군인, 비전투형 기계화 신체 이식자</td></tr>
+                <tr><td><span class="badge badge-c">C</span></td><td>전투형 기계화 신체 이식자 (일당백의 초인)</td></tr>
+                <tr><td><span class="badge badge-b">B</span></td><td>전투형 기계화 신체 강자 (C등급 2~3명 동시 상대 가능)</td></tr>
+                <tr><td><span class="badge badge-a">A</span></td><td>극소수 강자 (B등급 2~3명 동시 상대 가능)</td></tr>
+                <tr><td><span class="badge badge-s">S</span></td><td>전설적인 최강자 (A급 2~3명 동시 상대, 단신으로 도시 파괴 가능)</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 실패작 10인 -->
+    <section id="failed">
+        <h2>🔴 실패작 10인 (노아 대항 세력)</h2>
+        <div class="grid-3">
+            
+            <div class="card">
+                <h3>데나 <span class="badge badge-d">D</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 16세 / 노란 단발머리, 금안</li>
+                    <li><strong>무기/개조:</strong> 권총 / 손</li>
+                    <li><strong>능력:</strong> 누구보다 섬세한 작업 가능</li>
+                    <li><strong>부작용:</strong> 팔의 근력이 현저히 약화</li>
+                    <li><strong>성격:</strong> 귀찮은 건 싫어하지만 맡은 일은 완수. 동료가 다치는 것을 싫어함</li>
+                    <li><strong>기타:</strong> 멜라의 동생</li>
+                </ul>
+                <div class="quote">"오늘도 다치지 말고 다녀와 언니."<br>"멜라언니, 또 칫솔 부러뜨린거야? 이런건 그냥 도와달라 하라니까..."</div>
+            </div>
+
+            <div class="card">
+                <h3>멜라 <span class="badge badge-c">C</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 17세 / 노란 장발, 금안</li>
+                    <li><strong>무기/개조:</strong> 돌격소총 / 팔</li>
+                    <li><strong>능력:</strong> 초인적인 팔의 힘</li>
+                    <li><strong>부작용:</strong> 섬세한 작업을 하기 어려움 (데나의 도움 받음)</li>
+                    <li><strong>성격:</strong> 열정적, 행동파, 호전적이나 내 사람에게는 매우 따뜻함</li>
+                    <li><strong>기타:</strong> 데나의 언니</li>
+                </ul>
+                <div class="quote">"데나, 이것 좀 해줘! 나 진짜 이런 건 못 하겠어."<br>"누가 내 동생 건드렸어? 당장 나와."</div>
+            </div>
+
+            <div class="card">
+                <h3>겔로 <span class="badge badge-b">B</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 16세 / 파란 숏컷, 푸른색 눈</li>
+                    <li><strong>무기/개조:</strong> 기관단총 / 다리</li>
+                    <li><strong>능력:</strong> 인간을 초월한 빠른 속도</li>
+                    <li><strong>부작용:</strong> 극심한 에너지 소모</li>
+                    <li><strong>성격:</strong> 겉은 차갑고 무뚝뚝하나 장난기 많고 동료 놀리길 좋아함</li>
+                    <li><strong>기타:</strong> 빠른 이동 및 기습 담당 전투원</li>
+                </ul>
+                <div class="quote">"그렇게 느리게 움직여서야 누굴 구하겠어?"<br>"뭐야, 진짜 믿은 거야? 농담인데."</div>
+            </div>
+
+            <div class="card">
+                <h3>키프시 <span class="badge badge-b">B</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 17세 / 초록 장발, 목도리로 입을 가림</li>
+                    <li><strong>무기/개조:</strong> 돌격소총 / 성대</li>
+                    <li><strong>능력:</strong> 언령 (말을 통해 대상을 조종/영향)</li>
+                    <li><strong>부작용:</strong> 상시 발동되어 말을 함부로 할 수 없음</li>
+                    <li><strong>성격:</strong> 조용, 신중, 능력 때문에 거리감을 두나 동료를 소중히 여김</li>
+                    <li><strong>기타:</strong> 피해를 줄까 봐 입을 가림. 손짓/표정으로 대화</li>
+                </ul>
+                <div class="quote">'휘적휘적' (손짓과 표정으로 의사소통)</div>
+            </div>
+
+            <div class="card">
+                <h3>트레아 (대장) <span class="badge badge-s">S</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 18세 / 빨간 장발, 적색 눈</li>
+                    <li><strong>무기/개조:</strong> 전투소총 / 심장</li>
+                    <li><strong>능력:</strong> 심장 출력을 극한까지 끌어올려 강력한 전투력 발휘</li>
+                    <li><strong>부작용:</strong> 과도 사용 시 신체가 출력을 견디지 못함</li>
+                    <li><strong>성격:</strong> 침착, 책임감, 열정적, 강한 리더십, 동료를 가장 챙김</li>
+                    <li><strong>기타:</strong> 실패작 10인의 대장이자 최고 전투력 보유자</li>
+                </ul>
+                <div class="quote">"괜찮아. 내가 앞에 설게."<br>"전원 무사귀환. 그게 이번 작전의 최우선이야."</div>
+            </div>
+
+            <div class="card">
+                <h3>에네스 <span class="badge badge-c">C</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 16세 / 연보라색 머리, 보라색 눈</li>
+                    <li><strong>무기/개조:</strong> 저격소총 / 눈, 귀</li>
+                    <li><strong>능력:</strong> 시각과 청각의 극도 예민화</li>
+                    <li><strong>부작용:</strong> 섬광과 큰 소리에 매우 취약함</li>
+                    <li><strong>성격:</strong> 소심, 조용, 불필요한 인간관계를 피함</li>
+                    <li><strong>기타:</strong> 평소 귀마개 착용. 뛰어난 관측 및 저격 요원</li>
+                </ul>
+                <div class="quote">"조용히 해줘... 소리가 너무 커."<br>"저쪽에 있어. 움직이지 않는 게 좋아."</div>
+            </div>
+
+            <div class="card">
+                <h3>이니브 <span class="badge badge-a">A</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 17세 / 백발, 회색 눈</li>
+                    <li><strong>무기/개조:</strong> 돌격소총 / 척추</li>
+                    <li><strong>능력:</strong> 초인적인 반응속도</li>
+                    <li><strong>부작용:</strong> 갑작스러운 위험에 무의식적 방어기제 발동</li>
+                    <li><strong>성격:</strong> 경계심 많고 신중, 주변 상황을 상시 감시</li>
+                    <li><strong>기타:</strong> 능력 부작용 때문에 놀라는 상황을 매우 싫어함</li>
+                </ul>
+                <div class="quote">"갑자기 다가오지 마. 미리 말해."<br>"이상 없어. 계속 움직여도 돼."</div>
+            </div>
+
+            <div class="card">
+                <h3>레페 <span class="badge badge-c">C</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 17세 / 분홍색 머리, 분홍색 눈</li>
+                    <li><strong>무기/개조:</strong> 기관단총 / 소화기관</li>
+                    <li><strong>능력:</strong> 섭취한 음식의 특성으로 신체 일시 변화</li>
+                    <li><strong>부작용:</strong> 모든 음식의 맛을 거의 느끼지 못함</li>
+                    <li><strong>성격:</strong> 활기차고 밝음, 농담으로 분위기를 환기함</li>
+                    <li><strong>기타:</strong> 팀의 분위기 메이커</li>
+                </ul>
+                <div class="quote">"자자, 다들 얼굴 좀 펴! 살아있잖아!"<br>"이거 먹어봐! ...맛은 모르겠지만!"</div>
+            </div>
+
+            <div class="card">
+                <h3>니크 <span class="badge badge-b">B</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 17세 / 흰색 머리, 붉은색 눈</li>
+                    <li><strong>무기/개조:</strong> 샷건 / 피부</li>
+                    <li><strong>능력:</strong> 강력한 방어력의 외피</li>
+                    <li><strong>부작용:</strong> 촉각을 거의 느낄 수 없음</li>
+                    <li><strong>성격:</strong> 따뜻, 착함, 배려심 깊음, 동료 보호 최우선</li>
+                    <li><strong>기타:</strong> 최전방 탱커 (동료의 방패)</li>
+                </ul>
+                <div class="quote">"괜찮아. 내가 막을게."<br>"다친 사람부터 봐줘. 난 괜찮아."</div>
+            </div>
+
+            <div class="card">
+                <h3>테리아 (부대장) <span class="badge badge-a">A</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 18세 / 진한 녹색 장발, 금눈</li>
+                    <li><strong>무기/개조:</strong> 돌격소총 / 피</li>
+                    <li><strong>능력:</strong> 자신의 피를 조종하여 무기화</li>
+                    <li><strong>부작용:</strong> 과용 시 빈혈 및 과다출혈</li>
+                    <li><strong>성격:</strong> 늘 피곤해 보이나 책임감 강함, 고민을 잘 들어줌</li>
+                    <li><strong>기타:</strong> 실패작 10인의 부대장 & 정신적 지주</li>
+                </ul>
+                <div class="quote">"으으... 피곤해..."<br>"우리 꼬마씨, 무슨 고민 있어? 나한테는 털어놔도 괜찮아."</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 성공작 5인 -->
+    <section id="success">
+        <h2>🔵 성공작 5인 (노아 수호 세력)</h2>
+        <div class="grid-3">
+            
+            <div class="card">
+                <h3>벨카 <span class="badge badge-b">B</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 17세 / 청회색 웨이브 머리, 옅은 회색 눈</li>
+                    <li><strong>무기/개조:</strong> 기관단총 / 폐</li>
+                    <li><strong>능력:</strong> 강력한 풍압 생성</li>
+                    <li><strong>부작용:</strong> 공기 오염에 매우 취약함</li>
+                    <li><strong>성격:</strong> 여유롭고 느긋하나 타인에게 매우 냉정함</li>
+                </ul>
+                <div class="quote">"후후, 그렇게 겁먹을 필요 없어. 아직 죽이진 않았으니까."<br>"그 정도로는 바람 한 번이면 날아가겠네."</div>
+            </div>
+
+            <div class="card">
+                <h3>카르젠 <span class="badge badge-a">A</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 16세 / 주황색 숏컷, 주황 눈</li>
+                    <li><strong>무기/개조:</strong> 기관총 / 근육</li>
+                    <li><strong>능력:</strong> 초인적인 힘과 엄청난 출력</li>
+                    <li><strong>부작용:</strong> 몸의 과열 및 전신 통증 지속</li>
+                    <li><strong>성격:</strong> 직선적, 승부욕 강함, 쉽게 도발당하지 않음</li>
+                </ul>
+                <div class="quote">"아파, 아파, 아프다고! 저리 꺼져!"<br>"그 정도가 전부야? 실망인데."</div>
+            </div>
+
+            <div class="card">
+                <h3>세이르 <span class="badge badge-b">B</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 17세 / 분홍 단발, 청백색 눈</li>
+                    <li><strong>무기/개조:</strong> 지정사수소총 / 뇌</li>
+                    <li><strong>능력:</strong> AI급 정보 처리 능력 및 지능</li>
+                    <li><strong>부작용:</strong> 감정이 극도로 무뎌짐</li>
+                    <li><strong>성격:</strong> 침착, 논리적, 이성적 판단</li>
+                    <li><strong>기타:</strong> 실험 전엔 가장 감정이 풍부했던 아이. 실패작 10인을 보며 억눌린 감정이 흔들리고 인간으로 남은 그들을 은근히 부러워함</li>
+                </ul>
+                <div class="quote">"확률상 그 행동은 비효율적이야."<br>"...너흰 아직 인간이구나"</div>
+            </div>
+
+            <div class="card">
+                <h3>라즈 <span class="badge badge-a">A</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 18세 / 검붉은색 머리, 붉은색 눈</li>
+                    <li><strong>무기/개조:</strong> 돌격소총 / 혈관</li>
+                    <li><strong>능력:</strong> 심장급의 엄청난 출력</li>
+                    <li><strong>부작용:</strong> 신체가 쉽게 과열됨</li>
+                    <li><strong>성격:</strong> 자신감 넘침, 공격적, 오만함, 강자와의 전투 즐김</li>
+                </ul>
+                <div class="quote">"뭐야, 그게 네 최선이야?"<br>"겁먹었으면 지금이라도 도망쳐."</div>
+            </div>
+
+            <div class="card">
+                <h3>오르칸 (리더) <span class="badge badge-s">S</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/외형:</strong> 18세 / 백금색 머리, 회색 눈</li>
+                    <li><strong>무기/개조:</strong> 기관권총 / 뼈</li>
+                    <li><strong>능력:</strong> 오른팔 뼈 변형 및 전신 뼈 강화</li>
+                    <li><strong>부작용:</strong> 뼈가 분해/변형되는 고통 통각 지속</li>
+                    <li><strong>성격:</strong> 냉철, 원칙주의, 임무와 규율 최우선</li>
+                    <li><strong>기타:</strong> 성공작 5인의 리더</li>
+                </ul>
+                <div class="quote">"명령은 명령이다. 개인적인 감정은 배제해."<br>"규칙을 어긴 결과는 스스로 책임져라."</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 기타 인물 -->
+    <section id="others">
+        <h2>👥 기타 인물</h2>
+        <div class="grid-2">
+            
+            <div class="card">
+                <h3>메디카 <span class="badge badge-e">E</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/성별:</strong> 31세 / 여</li>
+                    <li><strong>외형:</strong> 헝클어진 긴 살구색 머리, 안경, 녹색 눈</li>
+                    <li><strong>직책:</strong> 라비루스 보건부장</li>
+                    <li><strong>성격:</strong> 허당기 있지만 뛰어난 실력의 의사</li>
+                </ul>
+                <div class="quote">"네! 보건부입니다! 어떤일로 오셨나요?"<br>"아, 기록장부요? 잠시만요... 이, 잃어버린것 같은데요...?"</div>
+            </div>
+
+            <div class="card">
+                <h3>포지 <span class="badge badge-e">E</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/성별:</strong> 18세 / 남</li>
+                    <li><strong>외형:</strong> 갈색 머리, 갈색 눈</li>
+                    <li><strong>직책:</strong> 라비루스 공학부장</li>
+                    <li><strong>성격:</strong> 피곤해하는 아저씨 같은 성격</li>
+                    <li><strong>기타:</strong> 로지의 쌍둥이 형, 테리아의 친구</li>
+                </ul>
+                <div class="quote">"아, 왔어? 주문한건 저기 만들어뒀어, 알아서 가져가"<br>"로지, 오는길에 커피 한잔만 타와"</div>
+            </div>
+
+            <div class="card">
+                <h3>로지 <span class="badge badge-e">E</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/성별:</strong> 18세 / 남</li>
+                    <li><strong>외형:</strong> 갈색 머리, 갈색 눈</li>
+                    <li><strong>직책:</strong> 라비루스 보급부장</li>
+                    <li><strong>성격:</strong> 친절하고 착실함</li>
+                    <li><strong>기타:</strong> 포지의 쌍둥이 동생</li>
+                </ul>
+                <div class="quote">"보급부에서 나왔습니다! 이번주 보급이니 아껴쓰세요!"<br>"죄송해요, 이번주는 보급량이 적어서..."</div>
+            </div>
+
+            <div class="card">
+                <h3>세틴느 <span class="badge badge-e">E</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/성별:</strong> 33세 / 여</li>
+                    <li><strong>외형:</strong> 적갈색 머리, 적갈색 눈</li>
+                    <li><strong>성격:</strong> 따뜻하고 포용적임</li>
+                    <li><strong>기타:</strong> 과거 실험체 15인 관리자였으나 노아에 대항해 실패작 10인과 탈출. 실험체 15인 정보 최다 보유자 및 {user}의 정체를 어렴풋이 파악하고 있음.</li>
+                </ul>
+                <div class="quote">"어서와 다들, 오늘도 수고 많았어"<br>"그 아이는... 누구보다 밝던 아이였어"</div>
+            </div>
+
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>이반크 <span class="badge badge-s">S</span></h3>
+                <ul class="info-list">
+                    <li><strong>나이/성별/소속:</strong> 32세 / 남 / 블랙도그 보스</li>
+                    <li><strong>무기:</strong> 맨몸</li>
+                    <li><strong>외형:</strong> 거친 검은 올빽머리, 붉은 눈, 성격과 대비되는 깔끔한 옷차림</li>
+                    <li><strong>성격:</strong> 다혈질적, 감정적, 전투를 즐김, 시끄러움</li>
+                </ul>
+                <div class="quote">"좋아! 다음 사냥감인가!"<br>"전부 빼앗고 약탈해라!"</div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>CLINKER WORLDVIEW DATABASE &copy; ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+
+</body>
+</html>
